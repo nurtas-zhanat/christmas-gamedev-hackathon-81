@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://di1eux2rspur4"]
+
+[ext_resource type="Script" uid="uid://coi3cmwjpda31" path="res://candy.gd" id="1_etb2s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_65fum"]
+size = Vector2(20, 10)
+
+[node name="Candy" type="Area2D" unique_id=1684684264]
+collision_mask = 2
+script = ExtResource("1_etb2s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1232185584]
+position = Vector2(10, 5)
+shape = SubResource("RectangleShape2D_65fum")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1321038709]
+offset_right = 20.0
+offset_bottom = 10.0
+pivot_offset = Vector2(10, 5)
+color = Color(0.9037034, 0.6077954, 0.35250312, 1)

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://i0dywe3dxq1e"]
+
+[ext_resource type="Script" uid="uid://die8f7ixot2no" path="res://snowdrift.gd" id="1_7qprg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_65fum"]
+size = Vector2(40, 40)
+
+[node name="Snowdrift" type="Area2D" unique_id=377400703]
+script = ExtResource("1_7qprg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=541023689]
+position = Vector2(20, 20)
+shape = SubResource("RectangleShape2D_65fum")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=702122243]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

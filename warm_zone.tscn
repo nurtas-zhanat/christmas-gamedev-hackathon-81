@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cgiexx2ao25dc"]
+
+[ext_resource type="Script" uid="uid://vi56t5y83wbj" path="res://warm_zone.gd" id="1_k6na8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_65fum"]
+size = Vector2(40, 40)
+
+[node name="WarmZone" type="Area2D" unique_id=798225724]
+script = ExtResource("1_k6na8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=884857849]
+position = Vector2(20, 20)
+shape = SubResource("RectangleShape2D_65fum")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=265751876]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(1, 0.5058824, 0, 0.58431375)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://dwhvbc6jw3684"]
+
+[ext_resource type="PackedScene" uid="uid://snm6ljp4i5dg" path="res://player.tscn" id="2_hbghi"]
+[ext_resource type="Texture2D" uid="uid://dbawytigjsra" path="res://assets/tale_level1_snow.png" id="2_j7kpp"]
+[ext_resource type="PackedScene" uid="uid://di1eux2rspur4" path="res://candy.tscn" id="3_hn12h"]
+[ext_resource type="PackedScene" uid="uid://i0dywe3dxq1e" path="res://snowdrift.tscn" id="4_ihfcg"]
+[ext_resource type="PackedScene" uid="uid://14rinh7li006" path="res://enemy_mouse.tscn" id="5_rka8t"]
+[ext_resource type="PackedScene" uid="uid://djgw2usaqhsav" path="res://snowball_proj.tscn" id="6_5hph3"]
+[ext_resource type="PackedScene" uid="uid://cgiexx2ao25dc" path="res://warm_zone.tscn" id="7_j7kpp"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bjebc"]
+texture = ExtResource("2_j7kpp")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_n0jg6"]
+tile_size = Vector2i(128, 128)
+sources/1 = SubResource("TileSetAtlasSource_bjebc")
+
+[node name="Level1" type="Node2D" unique_id=959859399]
+
+[node name="Player" parent="." unique_id=793258778 instance=ExtResource("2_hbghi")]
+position = Vector2(81, -159)
+cold_per_second = 5.0
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=552726406]
+position = Vector2(-2, 7)
+tile_map_data = PackedByteArray(0, 0, 6, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 7, 0, 255, 255, 1, 0, 0, 0, 0, 0, 0, 0, 7, 0, 254, 255, 1, 0, 0, 0, 0, 0, 0, 0)
+tile_set = SubResource("TileSet_n0jg6")
+
+[node name="Candy" parent="." unique_id=1684684264 instance=ExtResource("3_hn12h")]
+position = Vector2(26, -14)
+collision_layer = 7
+collision_mask = 3
+
+[node name="Snowdrift" parent="." unique_id=377400703 instance=ExtResource("4_ihfcg")]
+position = Vector2(411, -34)
+collision_layer = 7
+collision_mask = 3
+
+[node name="EnemyMouse" parent="." unique_id=778436704 instance=ExtResource("5_rka8t")]
+position = Vector2(548, -26)
+collision_mask = 7
+
+[node name="SnowballProj" parent="." unique_id=1576636450 instance=ExtResource("6_5hph3")]
+collision_layer = 7
+collision_mask = 3
+
+[node name="WarmZone" parent="." unique_id=798225724 instance=ExtResource("7_j7kpp")]
+position = Vector2(-130, -113)
+scale = Vector2(3, 3)
+collision_layer = 7
+collision_mask = 3
+
+[connection signal="body_entered" from="Candy" to="Candy" method="_on_body_entered"]
+[connection signal="body_entered" from="WarmZone" to="Player" method="_on_warm_zone_body_entered"]
+[connection signal="body_exited" from="WarmZone" to="Player" method="_on_warm_zone_body_exited"]

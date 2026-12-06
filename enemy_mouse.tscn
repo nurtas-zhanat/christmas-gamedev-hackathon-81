@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://14rinh7li006"]
+
+[ext_resource type="Script" uid="uid://cpb3fqw0bpvhl" path="res://enemy_mouse.gd" id="1_u6ldd"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_65fum"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wpasr"]
+size = Vector2(24, 30)
+
+[node name="EnemyMouse" type="CharacterBody2D" unique_id=778436704]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_u6ldd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=290023144]
+position = Vector2(10, 15)
+shape = SubResource("CapsuleShape2D_65fum")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1764752060]
+offset_right = 20.0
+offset_bottom = 30.0
+pivot_offset = Vector2(10, 15)
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=2103702255]
+position = Vector2(10, 15)
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=2006377614]
+shape = SubResource("RectangleShape2D_wpasr")
+
+[node name="SightRay" type="RayCast2D" parent="." unique_id=86408000]
+target_position = Vector2(250, 0)
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]

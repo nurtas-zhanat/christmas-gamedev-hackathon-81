@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://c7c62dll83irs"]
+
+[ext_resource type="Script" uid="uid://dynly6povq5i7" path="res://end_screen.gd" id="1_my301"]
+
+[node name="EndScreen" type="Control" unique_id=375095430]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_my301")
+
+[node name="ResultLabel" type="Label" parent="." unique_id=720484038]
+layout_mode = 0
+offset_left = 538.0
+offset_top = 62.0
+offset_right = 578.0
+offset_bottom = 85.0
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=1275846821]
+layout_mode = 0
+offset_left = 587.0
+offset_top = 179.0
+offset_right = 627.0
+offset_bottom = 202.0
+
+[node name="RestartButton" type="Button" parent="." unique_id=2040949945]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 439.0
+offset_right = 595.0
+offset_bottom = 470.0
+text = "RESTART"
+
+[connection signal="pressed" from="RestartButton" to="." method="_on_restart_button_pressed"]

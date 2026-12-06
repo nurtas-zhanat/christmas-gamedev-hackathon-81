@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://c50tnax8h2s3d"]
+
+[ext_resource type="Script" uid="uid://dq2l3lptyqur7" path="res://main_menu.gd" id="1_06t4h"]
+
+[sub_resource type="SystemFont" id="SystemFont_u1r45"]
+
+[node name="MainMenu" type="Control" unique_id=2055070223]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_06t4h")
+
+[node name="GameName" type="Label" parent="." unique_id=951196832]
+top_level = true
+layout_mode = 0
+offset_left = 422.0
+offset_top = 51.0
+offset_right = 722.0
+offset_bottom = 120.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_u1r45")
+theme_override_font_sizes/font_size = 50
+text = "Game Name"
+
+[node name="Background" type="ColorRect" parent="." unique_id=1151716946]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="PlayButton" type="Button" parent="." unique_id=879146946]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 453.0
+offset_right = 615.0
+offset_bottom = 511.0
+theme_override_font_sizes/font_size = 36
+text = "PLAY"
+
+[connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
