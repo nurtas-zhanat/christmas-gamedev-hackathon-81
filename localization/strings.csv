@@ -1,0 +1,14 @@
+keys,ru,kk,en
+UI_TITLE,Щелкунчик и Мышиный король,Шелкунчик пен Тышқандар патшасы,The Nutcracker and the Mouse King
+UI_PLAY,Играть,Ойнау,Play
+UI_RESTART,Заново,Қайта бастау,Restart
+UI_MARIE_NAME,Мари,Мари,Marie
+UI_EXIT,Выход,Шығу,Quit
+HINT_HIDE,"Прячься в сугробах от патрулей, но смотри не замёрзни внутри!","Күзетшілерден күртік қарға тығыл, бірақ ішінде тоңып қалма!","Hide in snowdrifts from patrols, just don't freeze inside!"
+HINT_AIM,"Остановись и зажми бросок, чтобы прицельно метнуть снежок!","Дәл көздеп қар лақтыру үшін тоқтап, лақтыру түймесін ұстап тұр!","Stand still and hold throw to aim your snowball carefully!"
+HINT_CANDY,"Карагандинская конфета мгновенно согреет и восстановит силы!","Қарағанды кәмпиті бірден жылытып, күшіңді қалпына келтіреді!","A Karaganda candy warms you up right away and restores health!"
+WIND_CALM,"Погода: Штиль","Ауа райы: Тымық","Weather: Calm"
+WIND_WARN_R,"! Скоро метель: ВПРАВО >>>","! Жақында боран: ОҢҒА >>>","! Blizzard soon: RIGHT >>>"
+WIND_WARN_L,"<<< ВЛЕВО :Скоро метель !","<<< СОЛҒА :Жақында боран !","<<< LEFT :Blizzard soon !"
+WIND_ACT_R,"МЕТЕЛЬ >>>","БОРАН >>>","BLIZZARD >>>"
+WIND_ACT_L,"<<< МЕТЕЛЬ","<<< БОРАН","<<< BLIZZARD"

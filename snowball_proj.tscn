@@ -1,16 +1,18 @@
 [gd_scene format=3 uid="uid://djgw2usaqhsav"]
 
 [ext_resource type="Script" uid="uid://duy31ysn8xv0r" path="res://snowball_proj.gd" id="1_rfu38"]
+[ext_resource type="Texture2D" uid="uid://vvlfc7qiwkyf" path="res://assets/Snowball.png" id="2_l0oel"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_65fum"]
 
 [node name="SnowballProj" type="RigidBody2D" unique_id=1576636450]
 script = ExtResource("1_rfu38")
+max_bounces = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1542862885]
 shape = SubResource("CircleShape2D_65fum")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1175053281]
-offset_right = 40.0
-offset_bottom = 40.0
-color = Color(1, 0, 1, 1)
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=782358997]
+position = Vector2(-9, 26.000004)
+scale = Vector2(1.59375, 1.59375)
+texture = ExtResource("2_l0oel")

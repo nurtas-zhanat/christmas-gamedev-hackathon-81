@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://tujep0fe8p0f"]
+
+[ext_resource type="Texture2D" uid="uid://b0cbbc72mxrha" path="res://assets/King_idle2.png" id="1_m5h4w"]
+[ext_resource type="Script" uid="uid://bifyejvd8aiwg" path="res://rat_king.gd" id="1_tliu4"]
+[ext_resource type="PackedScene" uid="uid://djgw2usaqhsav" path="res://snowball_proj.tscn" id="2_50dwi"]
+[ext_resource type="Texture2D" uid="uid://ccxbohviurabc" path="res://assets/Без названия479_20261206131254.png" id="2_tliu4"]
+[ext_resource type="Texture2D" uid="uid://byonr8mbrevps" path="res://assets/Без названия479_20261206141716.png" id="3_ctghd"]
+[ext_resource type="Texture2D" uid="uid://b2dnwfrfaayat" path="res://assets/Без названия479_20261206141701.png" id="4_4xwht"]
+[ext_resource type="Texture2D" uid="uid://cu3ffin1jwfm7" path="res://assets/Без названия479_20261206141752.png" id="7_lchqa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_65fum"]
+size = Vector2(197, 219)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wemgx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ctghd")
+}],
+"loop": 0,
+"name": &"aim",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ctghd")
+}, {
+"duration": 3.0,
+"texture": ExtResource("4_4xwht")
+}],
+"loop": 0,
+"name": &"cast",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 3.0,
+"texture": ExtResource("1_m5h4w")
+}, {
+"duration": 3.0,
+"texture": ExtResource("2_tliu4")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_lchqa")
+}],
+"loop": 0,
+"name": &"shoot",
+"speed": 5.0
+}]
+
+[node name="RatKing" type="CharacterBody2D" unique_id=1644573916]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_tliu4")
+snowball_scene = ExtResource("2_50dwi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1570148184]
+position = Vector2(-6.5, -15.5)
+shape = SubResource("RectangleShape2D_65fum")
+
+[node name="Visuals" type="AnimatedSprite2D" parent="." unique_id=340320441]
+position = Vector2(0, -8)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_wemgx")
+animation = &"shoot"
+frame_progress = 1.0
+
+[node name="ShootPoint" type="Marker2D" parent="." unique_id=592423451]
+position = Vector2(14, -16)

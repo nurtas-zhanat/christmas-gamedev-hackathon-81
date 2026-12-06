@@ -1,46 +1,114 @@
-[gd_scene format=3 uid="uid://dwhvbc6jw3684"]
+[gd_scene format=4 uid="uid://dwhvbc6jw3684"]
 
+[ext_resource type="Texture2D" uid="uid://djrtv3xlj22ti" path="res://assets/Platforma1.png" id="2_27bay"]
 [ext_resource type="PackedScene" uid="uid://snm6ljp4i5dg" path="res://player.tscn" id="2_hbghi"]
 [ext_resource type="Texture2D" uid="uid://dbawytigjsra" path="res://assets/tale_level1_snow.png" id="2_j7kpp"]
 [ext_resource type="PackedScene" uid="uid://di1eux2rspur4" path="res://candy.tscn" id="3_hn12h"]
 [ext_resource type="PackedScene" uid="uid://i0dywe3dxq1e" path="res://snowdrift.tscn" id="4_ihfcg"]
+[ext_resource type="Texture2D" uid="uid://bf1x3raexx7fb" path="res://assets/Platforma2.png" id="4_sof0w"]
+[ext_resource type="Texture2D" uid="uid://c3rwcsurtc00u" path="res://assets/Platforma3.png" id="5_ggavl"]
 [ext_resource type="PackedScene" uid="uid://14rinh7li006" path="res://enemy_mouse.tscn" id="5_rka8t"]
 [ext_resource type="PackedScene" uid="uid://djgw2usaqhsav" path="res://snowball_proj.tscn" id="6_5hph3"]
+[ext_resource type="Texture2D" uid="uid://dhwxytg3rlhlh" path="res://assets/tale_level1_nosnow.png" id="6_sof0w"]
 [ext_resource type="PackedScene" uid="uid://cgiexx2ao25dc" path="res://warm_zone.tscn" id="7_j7kpp"]
+[ext_resource type="PackedScene" uid="uid://tujep0fe8p0f" path="res://rat_king.tscn" id="8_bjebc"]
+[ext_resource type="Texture2D" uid="uid://cs1y1lim3hsut" path="res://assets/background _level1_1.png" id="9_5rr72"]
+[ext_resource type="PackedScene" uid="uid://c34n4l263k5b5" path="res://hud.tscn" id="14_ggavl"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ubhxj"]
+texture = ExtResource("2_27bay")
+texture_region_size = Vector2i(128, 128)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bjebc"]
 texture = ExtResource("2_j7kpp")
 texture_region_size = Vector2i(128, 128)
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_65or1"]
+texture = ExtResource("4_sof0w")
+texture_region_size = Vector2i(128, 128)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lhbbi"]
+texture = ExtResource("5_ggavl")
+texture_region_size = Vector2i(128, 128)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ggavl"]
+texture = ExtResource("6_sof0w")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
 
 [sub_resource type="TileSet" id="TileSet_n0jg6"]
 tile_size = Vector2i(128, 128)
+physics_layer_0/collision_layer = 7
 sources/1 = SubResource("TileSetAtlasSource_bjebc")
+sources/0 = SubResource("TileSetAtlasSource_ubhxj")
+sources/2 = SubResource("TileSetAtlasSource_65or1")
+sources/3 = SubResource("TileSetAtlasSource_lhbbi")
+sources/4 = SubResource("TileSetAtlasSource_ggavl")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gjkv5"]
+texture = ExtResource("4_sof0w")
+texture_region_size = Vector2i(128, 64)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_00ld1"]
+texture = ExtResource("2_27bay")
+texture_region_size = Vector2i(120, 63)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-7.9026337, -31.5, 60, -31.5, 60, 31.5, 0, 31.5)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3qmij"]
+texture = ExtResource("4_sof0w")
+texture_region_size = Vector2i(120, 63)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-60, -31.5, 60, -31.5, 60, 31.5, -60, 31.5)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kb5eu"]
+texture = ExtResource("5_ggavl")
+texture_region_size = Vector2i(120, 63)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-60, -31.5, 16.93422, -31.5, 4.515793, 31.5, -60, 31.5)
+
+[sub_resource type="TileSet" id="TileSet_65fum"]
+tile_size = Vector2i(120, 63)
+physics_layer_0/collision_layer = 1
+sources/1 = SubResource("TileSetAtlasSource_gjkv5")
+sources/2 = SubResource("TileSetAtlasSource_00ld1")
+sources/3 = SubResource("TileSetAtlasSource_3qmij")
+sources/4 = SubResource("TileSetAtlasSource_kb5eu")
 
 [node name="Level1" type="Node2D" unique_id=959859399]
+position = Vector2(-37, 858)
 
 [node name="Player" parent="." unique_id=793258778 instance=ExtResource("2_hbghi")]
-position = Vector2(81, -159)
-cold_per_second = 5.0
+position = Vector2(616, -629)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=552726406]
 position = Vector2(-2, 7)
-tile_map_data = PackedByteArray(0, 0, 6, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 7, 0, 255, 255, 1, 0, 0, 0, 0, 0, 0, 0, 7, 0, 254, 255, 1, 0, 0, 0, 0, 0, 0, 0)
+tile_map_data = PackedByteArray("AAAAAP7/AQAAAAAAAAABAP7/AQAAAAAAAAACAP7/AQAAAAAAAAADAP7/AQAAAAAAAAAEAP7/AQAAAAAAAAAFAP7/AQAAAAAAAAAGAP7/AQAAAAAAAAAHAP7/AQAAAAAAAAAIAP7/AQAAAAAAAAAJAP7/AQAAAAAAAAAKAP7/AQAAAAAAAAALAP7/AQAAAAAAAAAMAP7/AQAAAAAAAAANAP7/AQAAAAAAAAAOAP7/AQAAAAAAAAAPAP7/AQAAAAAAAAAQAP7/AQAAAAAAAAARAP7/AQAAAAAAAAASAP7/AQAAAAAAAAATAP7/AQAAAAAAAAAUAP7/AQAAAAAAAAAVAP7/AQAAAAAAAAAWAP7/AQAAAAAAAAA=")
 tile_set = SubResource("TileSet_n0jg6")
+use_kinematic_bodies = true
+
+[node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=1340282976]
+position = Vector2(1384, -516)
+tile_map_data = PackedByteArray("AAD7/wIAAgAAAAAAAAD8/wIAAwAAAAAAAAD9/wIAAwAAAAAAAAD+/wIAAwAAAAAAAAD//wIABAAAAAAAAAABAAEAAgAAAAAAAAACAAEAAwAAAAAAAAADAAEABAAAAAAAAAA=")
+tile_set = SubResource("TileSet_65fum")
 
 [node name="Candy" parent="." unique_id=1684684264 instance=ExtResource("3_hn12h")]
-position = Vector2(26, -14)
+position = Vector2(2045, -280)
 collision_layer = 7
 collision_mask = 3
 
 [node name="Snowdrift" parent="." unique_id=377400703 instance=ExtResource("4_ihfcg")]
-position = Vector2(411, -34)
+position = Vector2(391, -23)
 collision_layer = 7
 collision_mask = 3
 
 [node name="EnemyMouse" parent="." unique_id=778436704 instance=ExtResource("5_rka8t")]
-position = Vector2(548, -26)
+position = Vector2(-707, 67)
 collision_mask = 7
+arc_lift = -360.0
 
 [node name="SnowballProj" parent="." unique_id=1576636450 instance=ExtResource("6_5hph3")]
 collision_layer = 7
@@ -51,6 +119,16 @@ position = Vector2(-130, -113)
 scale = Vector2(3, 3)
 collision_layer = 7
 collision_mask = 3
+
+[node name="RatKing" parent="." unique_id=1644573916 instance=ExtResource("8_bjebc")]
+position = Vector2(442, 354)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1081379850]
+show_behind_parent = true
+position = Vector2(1332, -493)
+texture = ExtResource("9_5rr72")
+
+[node name="HUD" parent="." unique_id=840165145 instance=ExtResource("14_ggavl")]
 
 [connection signal="body_entered" from="Candy" to="Candy" method="_on_body_entered"]
 [connection signal="body_entered" from="WarmZone" to="Player" method="_on_warm_zone_body_entered"]

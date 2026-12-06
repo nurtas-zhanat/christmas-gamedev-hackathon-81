@@ -3,7 +3,16 @@
 [ext_resource type="Script" uid="uid://fl2eijtsl5pr" path="res://player.gd" id="1_4flbx"]
 [ext_resource type="PackedScene" uid="uid://djgw2usaqhsav" path="res://snowball_proj.tscn" id="2_onrkg"]
 [ext_resource type="Texture2D" uid="uid://cjvebdqauxwvo" path="res://assets/nut .png" id="3_hqtel"]
+[ext_resource type="Texture2D" uid="uid://iumib2wa3sn" path="res://assets/Nut_snowball1.png" id="3_urp6f"]
+[ext_resource type="Texture2D" uid="uid://bbhbgpf2tip6x" path="res://assets/nut_damage.png" id="4_bwjto"]
 [ext_resource type="Texture2D" uid="uid://1eqhy8msv5go" path="res://assets/nut 2.png" id="4_sweqy"]
+[ext_resource type="Texture2D" uid="uid://cv6wx2742fe45" path="res://assets/Nut_fall.png" id="5_606se"]
+[ext_resource type="Texture2D" uid="uid://muyxgk1d6hd5" path="res://assets/nut_jump.png" id="5_b26j0"]
+[ext_resource type="Texture2D" uid="uid://dtrcaaf6m84cd" path="res://assets/nut_walking1.png" id="5_sweqy"]
+[ext_resource type="Texture2D" uid="uid://bgqsx5pottbfg" path="res://assets/nut_walking2.png" id="6_2hs0m"]
+[ext_resource type="Texture2D" uid="uid://dc36j0w36fjt0" path="res://assets/nut_walking3.png" id="7_1jxqw"]
+[ext_resource type="Texture2D" uid="uid://boxir1mtokknt" path="res://assets/nut_walking4.png" id="8_dw050"]
+[ext_resource type="Texture2D" uid="uid://blb5hf86wwhlk" path="res://assets/Nut_snowball2.png" id="9_u1c27"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_65fum"]
 radius = 21.0
@@ -13,16 +22,74 @@ height = 118.0
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("3_urp6f")
+}],
+"loop": 0,
+"name": &"aim",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_bwjto")
+}],
+"loop": 0,
+"name": &"damage",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_606se")
+}],
+"loop": 0,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 3.0,
 "texture": ExtResource("3_hqtel")
 }, {
-"duration": 1.0,
+"duration": 3.0,
 "texture": ExtResource("4_sweqy")
 }],
 "loop": 1,
 "name": &"idle",
 "speed": 5.0
 }, {
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_b26j0")
+}],
+"loop": 0,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_u1c27")
+}],
+"loop": 1,
+"name": &"throw",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": ExtResource("5_sweqy")
+}, {
+"duration": 0.5,
+"texture": ExtResource("6_2hs0m")
+}, {
+"duration": 0.5,
+"texture": ExtResource("7_1jxqw")
+}, {
+"duration": 0.5,
+"texture": ExtResource("8_dw050")
+}, {
+"duration": 0.5,
+"texture": ExtResource("7_1jxqw")
+}, {
+"duration": 0.5,
+"texture": ExtResource("6_2hs0m")
+}],
 "loop": 1,
 "name": &"walk",
 "speed": 5.0
@@ -33,26 +100,20 @@ position = Vector2(83, -166)
 collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_4flbx")
+jump_velocity = -600.0
+dash_speed = 700.0
+dash_duration = 0.3
 snowball_scene = ExtResource("2_onrkg")
-
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1872632664]
-visible = false
-offset_left = -9.0
-offset_top = -15.0
-offset_right = 31.0
-offset_bottom = 45.0
-pivot_offset = Vector2(20, 30)
-color = Color(1, 0, 0, 1)
-metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2004054497]
 shape = SubResource("CapsuleShape2D_65fum")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=431034030]
-position = Vector2(11, 15)
-zoom = Vector2(0.7, 0.7)
+position = Vector2(11, 0)
+limit_top = 0
+limit_bottom = 720
 
-[node name="Visual" type="AnimatedSprite2D" parent="." unique_id=563774232]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=563774232]
 sprite_frames = SubResource("SpriteFrames_onrkg")
-animation = &"walk"
-speed_scale = 0.25
+animation = &"idle"
+frame_progress = 0.567028

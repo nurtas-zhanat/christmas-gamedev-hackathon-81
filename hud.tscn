@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://c34n4l263k5b5"]
+
+[ext_resource type="Script" uid="uid://c0134kb6u0xu" path="res://hud.gd" id="1_37p78"]
+[ext_resource type="Texture2D" uid="uid://fsuc3bwms4gb" path="res://assets/zdorovie_heart.png" id="2_1fv7p"]
+[ext_resource type="Texture2D" uid="uid://ck4po7xlcnafo" path="res://assets/Left.png" id="2_61f8s"]
+[ext_resource type="Script" uid="uid://bg166iey5nxqa" path="res://aim_joystick.gd" id="2_64ctp"]
+[ext_resource type="Texture2D" uid="uid://bi2754emua6j3" path="res://assets/Right.png" id="3_g10ll"]
+[ext_resource type="Texture2D" uid="uid://ck1t1lpjfkork" path="res://assets/Up.png" id="4_gpiub"]
+[ext_resource type="Texture2D" uid="uid://csn6fv1r8gg53" path="res://assets/Down.png" id="5_amv7k"]
+[ext_resource type="Texture2D" uid="uid://dpfmjpjxhrd8x" path="res://assets/joystick1.png" id="7_1fv7p"]
+[ext_resource type="Texture2D" uid="uid://cvwykh0ht3hkm" path="res://assets/Joystick2.png" id="8_4u2vk"]
+
+[node name="HUD" type="CanvasLayer" unique_id=840165145]
+script = ExtResource("1_37p78")
+hp_icon_texture = ExtResource("2_1fv7p")
+
+[node name="TopLeft" type="VBoxContainer" parent="." unique_id=1761287264]
+offset_left = 14.0
+offset_top = 54.0
+offset_right = 54.0
+offset_bottom = 94.0
+
+[node name="HPBox" type="HBoxContainer" parent="TopLeft" unique_id=855244425]
+layout_mode = 2
+
+[node name="FreezeBar" type="ProgressBar" parent="TopLeft" unique_id=837399611]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=623489875]
+offset_left = 1065.0
+offset_top = 15.0
+offset_right = 1161.0
+offset_bottom = 55.0
+
+[node name="WindLabel" type="Label" parent="PanelContainer" unique_id=1638742798]
+layout_mode = 2
+text = "WIND_CALM"
+
+[node name="PanelContainer2" type="PanelContainer" parent="." unique_id=1791129500]
+offset_left = 24.0
+offset_top = 116.0
+offset_right = 120.0
+offset_bottom = 156.0
+
+[node name="MarieText" type="Label" parent="PanelContainer2" unique_id=1293256082]
+layout_mode = 2
+text = "WIND_CALM"
+
+[node name="LangButtons" type="HBoxContainer" parent="." unique_id=1307698540]
+offset_left = 590.0
+offset_top = 12.0
+offset_right = 687.0
+offset_bottom = 52.0
+
+[node name="BtnRU" type="Button" parent="LangButtons" unique_id=1950147313]
+layout_mode = 2
+text = "RU
+"
+
+[node name="BtnKZ" type="Button" parent="LangButtons" unique_id=498488922]
+layout_mode = 2
+text = "KZ"
+
+[node name="BtnEN" type="Button" parent="LangButtons" unique_id=658711843]
+layout_mode = 2
+text = "EN
+"
+
+[node name="Node2D" type="Node2D" parent="." unique_id=309931866]
+
+[node name="move_left" type="TouchScreenButton" parent="Node2D" unique_id=937108495]
+position = Vector2(48, 537.00006)
+scale = Vector2(0.7, 0.7)
+texture_normal = ExtResource("2_61f8s")
+texture_pressed = ExtResource("2_61f8s")
+visibility_mode = 1
+
+[node name="move_right" type="TouchScreenButton" parent="Node2D" unique_id=1591199323]
+position = Vector2(215, 536)
+scale = Vector2(0.7, 0.7)
+texture_normal = ExtResource("3_g10ll")
+texture_pressed = ExtResource("3_g10ll")
+visibility_mode = 1
+
+[node name="jump" type="TouchScreenButton" parent="Node2D" unique_id=2109259461]
+position = Vector2(131, 458)
+scale = Vector2(0.7, 0.7)
+texture_normal = ExtResource("4_gpiub")
+visibility_mode = 1
+
+[node name="dash" type="TouchScreenButton" parent="Node2D" unique_id=443981024]
+position = Vector2(183, 504)
+visibility_mode = 1
+
+[node name="hide" type="TouchScreenButton" parent="Node2D" unique_id=185386914]
+position = Vector2(131.00002, 618.00006)
+scale = Vector2(0.7, 0.7)
+texture_normal = ExtResource("5_amv7k")
+texture_pressed = ExtResource("5_amv7k")
+visibility_mode = 1
+
+[node name="AimJoystick" type="Control" parent="." unique_id=578344846]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_64ctp")
+
+[node name="Base" type="TextureRect" parent="AimJoystick" unique_id=1911537060]
+visible = false
+layout_mode = 0
+offset_left = 1016.0
+offset_top = 461.0
+offset_right = 1272.0
+offset_bottom = 717.0
+texture = ExtResource("7_1fv7p")
+
+[node name="Knob" type="TextureRect" parent="AimJoystick" unique_id=1456000315]
+visible = false
+layout_mode = 0
+offset_left = 1077.0
+offset_top = 525.0
+offset_right = 1205.0
+offset_bottom = 653.0
+texture = ExtResource("8_4u2vk")

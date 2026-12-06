@@ -1,20 +1,22 @@
 [gd_scene format=3 uid="uid://i0dywe3dxq1e"]
 
 [ext_resource type="Script" uid="uid://die8f7ixot2no" path="res://snowdrift.gd" id="1_7qprg"]
+[ext_resource type="Texture2D" uid="uid://b0b20xep75oxq" path="res://assets/Sugrob.png" id="2_vxujo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_65fum"]
-size = Vector2(40, 40)
+size = Vector2(101, 71)
 
 [node name="Snowdrift" type="Area2D" unique_id=377400703]
 script = ExtResource("1_7qprg")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=541023689]
-position = Vector2(20, 20)
+position = Vector2(16.5, -9.5)
 shape = SubResource("RectangleShape2D_65fum")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=702122243]
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=836929556]
+position = Vector2(15.333341, -11.499999)
+scale = Vector2(0.7812501, 0.7812501)
+texture = ExtResource("2_vxujo")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]
